@@ -1,0 +1,206 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Segoe UI', sans-serif;
+}
+
+body {
+  overflow: hidden;
+  color: white;
+  background: #0b0c10;
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.background {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  background: radial-gradient(ellipse at center, #1f2833 0%, #0b0c10 100%);
+  z-index: -1;
+  animation: pulse 5s infinite;
+}
+
+.container {
+  text-align: center;
+  max-width: 500px;
+  padding: 20px;
+}
+
+h1 {
+  font-size: 2.2rem;
+  margin-bottom: 10px;
+  color: #66fcf1;
+}
+
+p {
+  margin-bottom: 30px;
+  font-size: 1.1rem;
+  color: #c5c6c7;
+}
+
+form input, form button {
+  display: block;
+  width: 100%;
+  margin-bottom: 15px;
+  padding: 12px;
+  border: none;
+  border-radius: 10px;
+  font-size: 1rem;
+}
+
+input {
+  background: #1f2833;
+  color: white;
+}
+
+button {
+  background: #45a29e;
+  color: white;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+button:hover {
+  background: #66fcf1;
+  color: #0b0c10;
+}
+
+.hidden {
+  display: none;
+}
+
+/* Fade animations */
+.fade-in {
+  opacity: 0;
+  animation: fadeIn 2s forwards;
+}
+
+.fade-in.delay {
+  animation-delay: 1s;
+}
+
+.fade-in.delay-2 {
+  animation-delay: 2s;
+}
+
+@keyframes fadeIn {
+  to {
+    opacity: 1;
+  }
+}
+
+/* Intro animations */
+.intro {
+  position: absolute;
+  top: 40%;
+  width: 100%;
+  text-align: center;
+  color: #66fcf1;
+  font-size: 3rem;
+  font-weight: bold;
+  letter-spacing: 10px;
+  z-index: 10;
+  transition: opacity 1s ease;
+}
+
+.logo span {
+  opacity: 0;
+  display: inline-block;
+  animation: letterFade 0.5s forwards;
+}
+
+.logo span:nth-child(1) { animation-delay: 0s; }
+.logo span:nth-child(2) { animation-delay: 0.4s; }
+.logo span:nth-child(3) { animation-delay: 0.8s; }
+.logo span:nth-child(4) { animation-delay: 1.2s; }
+.logo span:nth-child(5) { animation-delay: 1.6s; }
+
+@keyframes letterFade {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  from {
+    opacity: 0;
+    transform: translateY(-20px);
+  }
+}
+
+.tagline {
+  font-size: 1.3rem;
+  color: #c5c6c7;
+  margin-top: 20px;
+  opacity: 0;
+  transition: opacity 1s ease;
+}
+
+.tagline.show {
+  opacity: 1;
+}
+
+@keyframes pulse {
+  0%, 100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.02);
+  }
+}
+/* Twinkling stars overlay */
+@keyframes twinkle {
+  0%, 100% { opacity: 0.6; }
+  50% { opacity: 1; }
+}
+
+.twinkle-star {
+  position: absolute;
+  width: 3px;
+  height: 3px;
+  background: #0ff;
+  border-radius: 50%;
+  opacity: 0.7;
+  animation: twinkle 2s infinite ease-in-out;
+}
+
+/* Scorpio constellation glow */
+#scorpio-constellation {
+  position: fixed;
+  top: 10%;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 300px;
+  height: 300px;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 1.5s ease;
+  z-index: 5;
+}
+
+#scorpio-constellation.visible {
+  opacity: 1;
+  animation: glowPulse 3s ease-in-out infinite;
+}
+
+@keyframes glowPulse {
+  0%, 100% { filter: drop-shadow(0 0 6px #00ffff); }
+  50% { filter: drop-shadow(0 0 18px #00ffff); }
+}
+
+/* Pluto planet icon */
+#pluto-icon {
+  position: relative;
+  width: 40px;
+  height: 40px;
+  margin-left: 12px;
+  vertical-align: middle;
+  animation: plutoSpin 8s linear infinite;
+}
+
+@keyframes plutoSpin {
+  0% { transform: rotate(0deg);}
+  100% { transform: rotate(360deg);}
+}
